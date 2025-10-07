@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Urbano - Tienda de Ropa Masculina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: url('https://placehold.co/1600x900/4a5568/e2e8f0?text=Moda+Urbana+Masculina');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Estilos para modales y notificaciones */
+        .modal-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .toast-notification {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            transform: translateY(100%);
+            opacity: 0;
+        }
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .size-btn.selected {
+            background-color: #1f2937; /* dark gray */
+            color: white;
+            border-color: #1f2937;
+        }
+        .color-swatch.selected {
+            outline: 2px solid #4f46e5; /* indigo */
+            outline-offset: 2px;
+        }
+        .product-card-clickable {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Barra de Navegación -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-900">URBANO</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="text-gray-600 hover:text-indigo-600 transition duration-300">Inicio</a>
+                <a href="#products" class="text-gray-600 hover:text-indigo-600 transition duration-300">Tienda</a>
+                <a href="#novedades" class="text-gray-600 hover:text-indigo-600 transition duration-300">Novedades</a>
+                <a href="#products" data-category="Accesorios" class="text-gray-600 hover:text-indigo-600 transition duration-300">Accesorios</a>
+                <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition duration-300">Contacto</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="cart-button" class="relative text-gray-600 hover:text-indigo-600 transition duration-300">
+                    <i data-lucide="shopping-cart"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-indigo-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+                <button class="md:hidden" id="mobile-menu-button">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Menú Móvil -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <a href="#home" class="block px-6 py-3 text-gray-600 hover:bg-gray-100">Inicio</a>
+            <a href="#products" class="block px-6 py-3 text-gray-600 hover:bg-gray-100">Tienda</a>
+            <a href="#novedades" class="block px-6 py-3 text-gray-600 hover:bg-gray-100">Novedades</a>
+            <a href="#products" data-category="Accesorios" class="block px-6 py-3 text-gray-600 hover:bg-gray-100">Accesorios</a>
+            <a href="#contact" class="block px-6 py-3 text-gray-600 hover:bg-gray-100">Contacto</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Principal (Hero) -->
+        <section id="home" class="hero-bg h-[60vh] flex items-center justify-center text-white">
+            <div class="text-center bg-black bg-opacity-50 p-8 rounded-lg">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Estilo Urbano para el Hombre Moderno</h1>
+                <p class="text-lg md:text-xl mb-8">Piezas clave para tu rotación diaria.</p>
+                <a href="#products" class="bg-indigo-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-indigo-700 transition duration-300 ease-in-out transform hover:scale-105">Explorar Colección</a>
+            </div>
+        </section>
+
+        <!-- Sección de Productos -->
+        <section id="products" class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-10">Nuestra Colección</h2>
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Los productos se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Novedades -->
+        <section id="novedades" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-10">Últimas Novedades</h2>
+                <div id="novedades-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Los productos nuevos se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Categorías -->
+        <section id="categories-section" class="bg-gray-100 py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-10">Explora por Categoría</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Categoría 1 -->
+                    <div class="relative rounded-lg overflow-hidden h-64 group">
+                        <img src="https://placehold.co/600x400/374151/ffffff?text=Sudaderas" alt="Categoría Sudaderas" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Sudaderas y Hoodies</h3>
+                        </div>
+                        <a href="#products" class="absolute inset-0 category-link" data-category="Sudaderas y Hoodies"></a>
+                    </div>
+                    <!-- Categoría 2 -->
+                    <div class="relative rounded-lg overflow-hidden h-64 group">
+                        <img src="https://placehold.co/600x400/374151/ffffff?text=Pantalones" alt="Categoría Pantalones" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Pantalones y Jeans</h3>
+                        </div>
+                        <a href="#products" class="absolute inset-0 category-link" data-category="Pantalones y Jeans"></a>
+                    </div>
+                    <!-- Categoría 3 -->
+                    <div class="relative rounded-lg overflow-hidden h-64 group">
+                        <img src="https://placehold.co/600x400/374151/ffffff?text=Zapatillas" alt="Categoría Zapatillas" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Zapatillas</h3>
+                        </div>
+                        <a href="#products" class="absolute inset-0 category-link" data-category="Zapatillas"></a>
+                    </div>
+                     <!-- Categoría 4 -->
+                    <div class="relative rounded-lg overflow-hidden h-64 group">
+                        <img src="https://placehold.co/600x400/374151/ffffff?text=Accesorios" alt="Categoría Accesorios" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <h3 class="text-white text-2xl font-bold">Accesorios</h3>
+                        </div>
+                        <a href="#products" class="absolute inset-0 category-link" data-category="Accesorios"></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="bg-indigo-700 text-white py-16">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-4">¡Únete a nuestro boletín!</h2>
+                <p class="mb-8">Recibe ofertas exclusivas y sé el primero en conocer las novedades.</p>
+                <form class="max-w-md mx-auto"><div class="flex items-center"><input type="email" placeholder="Tu correo electrónico" class="w-full px-4 py-3 rounded-l-lg text-gray-800 focus:outline-none" required><button type="submit" class="bg-gray-800 text-white font-semibold px-6 py-3 rounded-r-lg hover:bg-gray-900 transition duration-300">Suscribirse</button></div></form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer id="contact" class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div><h3 class="text-lg font-bold mb-4">URBANO</h3><p class="text-gray-400">La mejor moda urbana, directo a tu puerta.</p></div>
+                <div><h3 class="text-lg font-semibold mb-4">Tienda</h3><ul><li><a href="#novedades" class="text-gray-400 hover:text-white">Novedades</a></li><li><a href="#products" class="text-gray-400 hover:text-white">Colección Completa</a></li><li><a href="#products" data-category="Accesorios" class="text-gray-400 hover:text-white">Accesorios</a></li></ul></div>
+                <div><h3 class="text-lg font-semibold mb-4">Ayuda</h3><ul><li><a href="#" class="text-gray-400 hover:text-white">Preguntas Frecuentes</a></li><li><a href="#" class="text-gray-400 hover:text-white">Envíos y Devoluciones</a></li><li><a href="#" class="text-gray-400 hover:text-white">Política de Privacidad</a></li><li><a href="#" class="text-gray-400 hover:text-white">Contáctanos</a></li></ul></div>
+                <div><h3 class="text-lg font-semibold mb-4">Síguenos</h3><div class="flex space-x-4"><a href="#" class="text-gray-400 hover:text-white"><i data-lucide="facebook"></i></a><a href="#" class="text-gray-400 hover:text-white"><i data-lucide="instagram"></i></a><a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter"></i></a></div></div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500"><p>&copy; 2025 Urbano. Todos los derechos reservados.</p></div>
+        </div>
+    </footer>
+
+    <!-- Modal del Carrito -->
+    <div id="cart-modal-container" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex justify-end hidden">
+        <div id="cart-modal" class="modal-transition w-full md:w-1/3 h-full bg-white shadow-lg transform translate-x-full">
+            <div class="flex flex-col h-full">
+                <div class="flex justify-between items-center p-6 border-b"><h2 class="text-2xl font-bold">Tu Carrito</h2><button id="close-cart-button"><i data-lucide="x"></i></button></div>
+                <div id="cart-items" class="flex-grow p-6 overflow-y-auto"></div>
+                <div class="p-6 border-t">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-semibold">Subtotal</span>
+                        <span id="cart-subtotal" class="text-lg font-bold">$0.00</span>
+                    </div>
+                    <button id="whatsapp-checkout-button" class="w-full bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 disabled:opacity-50 flex items-center justify-center" disabled>
+                        <i data-lucide="message-circle" class="mr-2"></i> Pedir por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Detalles del Producto -->
+    <div id="product-detail-modal-container" class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center hidden p-4">
+        <div id="product-detail-modal-content" class="bg-white rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col md:flex-row relative">
+            <!-- Contenido se inyectará aquí -->
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="toast-notification fixed bottom-5 right-5 bg-gray-900 text-white py-3 px-6 rounded-lg shadow-lg z-50">
+        <p id="toast-message"></p>
+    </div>
+
+    <!-- Script de Firebase y Lógica de la App -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCP7ffI-nY2PP39hvky0c-_aLbQB4HG4Gg",
+            authDomain: "mi-tienda-urbana.firebaseapp.com",
+            projectId: "mi-tienda-urbana",
+            storageBucket: "mi-tienda-urbana.firebasestorage.app",
+            messagingSenderId: "389996616365",
+            appId: "1:389996616365:web:8eb770e20f118e4b2d0424",
+            measurementId: "G-7K3VR3MWHB"
+        };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        let userId;
+        let cartDocRef;
+
+        const products = [
+            { id: 1, name: "Camiseta Oversize Gráfica", price: 35.00, image: "https://placehold.co/400x500/111827/f3f4f6?text=Camiseta+Oversize", description: "Estilo y comodidad en una camiseta de algodón grueso con un gráfico llamativo. Perfecta para un look relajado.", sizes: ["S", "M", "L", "XL"], colors: [{name: 'Negro', hex: '#111827'}, {name: 'Gris', hex: '#6b7280'}, {name: 'Blanco', hex: '#f9fafb'}], category: "Sudaderas y Hoodies" },
+            { id: 2, name: "Pantalones Cargo Tech", price: 75.00, image: "https://placehold.co/400x500/1f2937/f3f4f6?text=Pantalones+Cargo", description: "Funcionalidad y moda se unen en estos pantalones cargo de tejido técnico, con múltiples bolsillos y un ajuste moderno.", sizes: ["30", "32", "34", "36"], colors: [{name: 'Negro', hex: '#1f2937'}, {name: 'Oliva', hex: '#4d7c0f'}], category: "Pantalones y Jeans" },
+            { id: 3, name: "Sudadera 'Acid Wash'", price: 65.00, image: "https://placehold.co/400x500/374151/f3f4f6?text=Sudadera+Acid+Wash", description: "Una sudadera con capucha única gracias a su teñido 'acid wash'. Hecha de felpa suave para máxima comodidad.", sizes: ["S", "M", "L"], colors: [{name: 'Carbón', hex: '#374151'}, {name: 'Azul', hex: '#1d4ed8'}], category: "Sudaderas y Hoodies", isNew: true },
+            { id: 4, name: "Zapatillas 'Chunky Sole'", price: 120.00, image: "https://placehold.co/400x500/4b5563/f3f4f6?text=Zapatillas+Chunky", description: "Destaca con estas zapatillas de suela robusta. Combinan materiales premium para un look y una sensación de lujo.", sizes: ["40", "41", "42", "43", "44"], colors: [{name: 'Gris', hex: '#4b5563'}, {name: 'Blanco', hex: '#ffffff'}], category: "Zapatillas" },
+            { id: 5, name: "Sudadera Clásica", price: 55.00, image: "https://placehold.co/400x500/6b7280/f3f4f6?text=Sudadera+Clasica", description: "Un básico indispensable. Sudadera de felpa con capucha y bolsillo canguro.", sizes: ["S", "M", "L", "XL"], colors: [{name: 'Gris', hex: '#6b7280'}, {name: 'Negro', hex: '#111827'}], category: 'Sudaderas y Hoodies' },
+            { id: 6, name: "Jeans Slim Fit", price: 80.00, image: "https://placehold.co/400x500/1e40af/f3f4f6?text=Jeans+Slim", description: "Jeans de corte ajustado con un toque de elasticidad para mayor comodidad.", sizes: ["28", "30", "32", "34"], colors: [{name: 'Azul Oscuro', hex: '#1e40af'}, {name: 'Negro Lavado', hex: '#374151'}], category: 'Pantalones y Jeans', isNew: true },
+            { id: 7, name: "Zapatillas Bajas de Lona", price: 90.00, image: "https://placehold.co/400x500/f9fafb/111827?text=Zapatillas+Lona", description: "Un clásico atemporal. Zapatillas de lona perfectas para el día a día.", sizes: ["40", "41", "42", "43"], colors: [{name: 'Blanco', hex: '#f9fafb'}, {name: 'Negro', hex: '#111827'}], category: 'Zapatillas', isNew: true },
+            { id: 8, name: "Camiseta Básica", price: 25.00, image: "https://placehold.co/400x500/d1d5db/1f2937?text=Camiseta+Basica", description: "La camiseta perfecta para cualquier ocasión. Hecha de algodón suave y transpirable.", sizes: ["S", "M", "L", "XL", "XXL"], colors: [{name: 'Blanco', hex: '#ffffff'}, {name: 'Negro', hex: '#111827'}, {name: 'Gris Jaspeado', hex: '#d1d5db'}], category: 'Sudaderas y Hoodies' },
+            { id: 9, name: "Gorra 'Trucker'", price: 28.00, image: "https://placehold.co/400x500/111827/f3f4f6?text=Gorra", description: "Gorra estilo camionero con parche frontal y malla transpirable.", sizes: ["Única"], colors: [{name: 'Negro', hex: '#111827'}, {name: 'Azul', hex: '#1d4ed8'}], category: 'Accesorios', isNew: true },
+            { id: 10, name: "Mochila Urbana", price: 85.00, image: "https://placehold.co/400x500/374151/f3f4f6?text=Mochila", description: "Mochila resistente al agua con compartimento para portátil y múltiples bolsillos.", sizes: ["Única"], colors: [{name: 'Gris Oscuro', hex: '#374151'}], category: 'Accesorios' },
+            { id: 11, name: "Calcetines Gráficos (3-pack)", price: 22.00, image: "https://placehold.co/400x500/f9fafb/111827?text=Calcetines", description: "Pack de tres pares de calcetines de algodón con diseños urbanos.", sizes: ["Única"], colors: [{name: 'Varios', hex: '#ffffff'}], category: 'Accesorios' }
+        ];
+
+        let cart = {};
+
+        const productGrid = document.getElementById('product-grid');
+        const novedadesGrid = document.getElementById('novedades-grid');
+        const cartButton = document.getElementById('cart-button');
+        const closeCartButton = document.getElementById('close-cart-button');
+        const cartModalContainer = document.getElementById('cart-modal-container');
+        const cartModal = document.getElementById('cart-modal');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+        const cartSubtotal = document.getElementById('cart-subtotal');
+        const whatsappCheckoutButton = document.getElementById('whatsapp-checkout-button');
+        const productDetailModalContainer = document.getElementById('product-detail-modal-container');
+        const productDetailModalContent = document.getElementById('product-detail-modal-content');
+
+        function createProductCard(product) {
+            return `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden group">
+                    <div class="relative product-card-clickable" data-id="${product.id}">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-auto transform group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-base product-card-clickable truncate" data-id="${product.id}">${product.name}</h3>
+                        <div class="flex justify-between items-center mt-3">
+                            <p class="text-indigo-600 font-bold text-lg">$${product.price.toFixed(2)}</p>
+                            <button class="add-to-cart-btn text-white bg-indigo-600 p-1.5 rounded-full hover:bg-indigo-700 transition duration-300" data-id="${product.id}">
+                                <i data-lucide="shopping-cart" class="h-5 w-5 pointer-events-none"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+        
+        function renderProducts(productsToDisplay = products) {
+            productGrid.innerHTML = productsToDisplay.map(createProductCard).join('');
+            lucide.createIcons();
+        }
+
+        function renderNovedades() {
+            const newProducts = products.filter(p => p.isNew);
+            novedadesGrid.innerHTML = newProducts.map(createProductCard).join('');
+        }
+        
+        function renderProductDetail(productId) {
+            const product = products.find(p => p.id === parseInt(productId));
+            if (!product) return;
+            productDetailModalContent.innerHTML = `
+                <button id="close-product-detail-button" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 z-10"><i data-lucide="x" class="w-6 h-6"></i></button>
+                <div class="w-full md:w-1/2 p-4"><img src="${product.image.replace('400x500', '600x750')}" alt="${product.name}" class="w-full h-full object-cover rounded-lg"></div>
+                <div class="w-full md:w-1/2 p-6 flex flex-col justify-center overflow-y-auto">
+                    <h2 class="text-3xl font-bold mb-2">${product.name}</h2>
+                    <p class="text-2xl text-indigo-600 font-bold mb-4">$${product.price.toFixed(2)}</p>
+                    <p class="text-gray-600 mb-6">${product.description}</p>
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2">Talla:</h4>
+                        <div class="flex flex-wrap gap-2">${product.sizes.map((size, index) => `<button class="size-btn border border-gray-300 rounded-md py-2 px-4 hover:border-gray-800 ${index === 0 ? 'selected' : ''}" data-size="${size}">${size}</button>`).join('')}</div>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2">Color:</h4>
+                        <div class="flex items-center gap-3">${product.colors.map((color, index) => `<button class="color-swatch w-8 h-8 rounded-full ${index === 0 ? 'selected' : ''}" style="background-color: ${color.hex}; border: 1px solid #ccc;" data-color="${color.name}"></button>`).join('')}</div>
+                    </div>
+                    <button class="add-to-cart-btn w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300" data-id="${product.id}">Añadir al Carrito</button>
+                </div>`;
+            lucide.createIcons();
+            productDetailModalContent.querySelectorAll('.size-btn').forEach(btn => btn.addEventListener('click', () => { productDetailModalContent.querySelector('.size-btn.selected').classList.remove('selected'); btn.classList.add('selected'); }));
+            productDetailModalContent.querySelectorAll('.color-swatch').forEach(btn => btn.addEventListener('click', () => { productDetailModalContent.querySelector('.color-swatch.selected').classList.remove('selected'); btn.classList.add('selected'); }));
+            productDetailModalContainer.classList.remove('hidden');
+        }
+
+        function renderCart() {
+            cartItemsContainer.innerHTML = Object.keys(cart).length === 0 ? '<p class="text-gray-500">Tu carrito está vacío.</p>' : Object.values(cart).map(item => { const product = products.find(p => p.id === item.id); return ` <div class="flex items-center justify-between mb-4" data-id="${item.id}"> <div class="flex items-center"><img src="${product.image}" alt="${product.name}" class="w-16 h-20 object-cover rounded-md mr-4"><div><h4 class="font-semibold">${product.name}</h4><p class="text-gray-500">$${product.price.toFixed(2)}</p></div></div> <div class="flex items-center"><button class="quantity-change-btn" data-change="-1">-</button><span class="mx-2">${item.quantity}</span><button class="quantity-change-btn" data-change="1">+</button><button class="remove-item-btn ml-4 text-red-500 hover:text-red-700"><i data-lucide="trash-2" class="w-5 h-5"></i></button></div> </div>`; }).join('');
+            updateCartSummary();
+            lucide.createIcons();
+        }
+        
+        function updateCartSummary() {
+            const totalItems = Object.values(cart).reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = Object.values(cart).reduce((sum, item) => sum + (products.find(p => p.id === item.id).price * item.quantity), 0);
+            cartCount.textContent = totalItems;
+            cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+            whatsappCheckoutButton.disabled = totalItems === 0;
+        }
+
+        async function updateCartInFirestore() { if (cartDocRef) { await setDoc(cartDocRef, { items: cart }); } }
+        
+        function addToCart(productId) {
+            const id = parseInt(productId);
+            cart[id] ? cart[id].quantity++ : cart[id] = { id: id, quantity: 1 };
+            showToast(`${products.find(p => p.id === id).name} añadido al carrito.`);
+            updateCartInFirestore();
+        }
+
+        function changeQuantity(productId, change) {
+            const id = parseInt(productId);
+            if (cart[id]) { cart[id].quantity += change; if (cart[id].quantity <= 0) { delete cart[id]; } updateCartInFirestore(); }
+        }
+
+        function removeFromCart(productId) { delete cart[parseInt(productId)]; updateCartInFirestore(); }
+
+        function toggleCartModal() {
+            const isHidden = cartModalContainer.classList.contains('hidden');
+            if (isHidden) { cartModalContainer.classList.remove('hidden'); setTimeout(() => cartModal.classList.remove('translate-x-full'), 10); } 
+            else { cartModal.classList.add('translate-x-full'); setTimeout(() => cartModalContainer.classList.add('hidden'), 300); }
+        }
+
+        async function sendOrderToWhatsApp() {
+            if (Object.keys(cart).length === 0) {
+                showToast("Tu carrito está vacío.");
+                return;
+            }
+
+            // !! IMPORTANTE !! Reemplaza este número con tu número de WhatsApp.
+            // Incluye el código de país, sin el '+' o '00'. Por ejemplo, para Perú: 51987654321
+            const yourWhatsappNumber = '51928267612'; 
+
+            let message = '¡Hola URBANO! 👋 Me gustaría hacer el siguiente pedido:\n\n';
+            let subtotal = 0;
+
+            Object.values(cart).forEach(item => {
+                const product = products.find(p => p.id === item.id);
+                message += `*✅ ${product.name}*\n`;
+                message += `   Cantidad: ${item.quantity}\n`;
+                message += `   Precio: $${(product.price * item.quantity).toFixed(2)}\n\n`;
+                subtotal += product.price * item.quantity;
+            });
+
+            message += `*Total del Pedido: $${subtotal.toFixed(2)}*\n\n`;
+            message += `Por favor, indícame los próximos pasos para el pago y la coordinación del envío. ¡Gracias!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${yourWhatsappNumber}&text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+            
+            cart = {};
+            await updateCartInFirestore();
+            
+            toggleCartModal();
+            showToast("Te estamos redirigiendo a WhatsApp para completar tu pedido.");
+        }
+
+        function showToast(message) {
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            document.getElementById('toast').classList.add('show');
+            setTimeout(() => { document.getElementById('toast').classList.remove('show'); }, 3000);
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderNovedades();
+            lucide.createIcons();
+            
+            const mobileMenu = document.getElementById('mobile-menu');
+            const productSectionTitle = document.querySelector('#products h2');
+            
+            document.getElementById('mobile-menu-button').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            cartButton.addEventListener('click', toggleCartModal);
+            closeCartButton.addEventListener('click', toggleCartModal);
+            cartModalContainer.addEventListener('click', (e) => { if (e.target === cartModalContainer) toggleCartModal(); });
+            whatsappCheckoutButton.addEventListener('click', sendOrderToWhatsApp);
+
+            document.getElementById('product-grid').addEventListener('click', (e) => {
+                const target = e.target.closest('.add-to-cart-btn, .product-card-clickable');
+                if (!target) return;
+                const productId = target.dataset.id;
+                target.classList.contains('add-to-cart-btn') ? addToCart(productId) : renderProductDetail(productId);
+            });
+             document.getElementById('novedades-grid').addEventListener('click', (e) => {
+                const target = e.target.closest('.add-to-cart-btn, .product-card-clickable');
+                if (!target) return;
+                const productId = target.dataset.id;
+                target.classList.contains('add-to-cart-btn') ? addToCart(productId) : renderProductDetail(productId);
+            });
+
+            productDetailModalContainer.addEventListener('click', (e) => {
+                if (e.target === productDetailModalContainer || e.target.closest('#close-product-detail-button')) { productDetailModalContainer.classList.add('hidden'); }
+                if (e.target.closest('.add-to-cart-btn')) { addToCart(e.target.closest('.add-to-cart-btn').dataset.id); }
+            });
+
+            cartItemsContainer.addEventListener('click', e => {
+                const target = e.target.closest('button');
+                if (!target) return;
+                const productId = target.closest('[data-id]').dataset.id;
+                if (target.classList.contains('quantity-change-btn')) { changeQuantity(productId, parseInt(target.dataset.change)); }
+                if (target.classList.contains('remove-item-btn')) { removeFromCart(productId); }
+            });
+
+            document.getElementById('categories-section').addEventListener('click', (e) => {
+                const categoryLink = e.target.closest('.category-link');
+                if (categoryLink) {
+                    e.preventDefault();
+                    const category = categoryLink.dataset.category;
+                    renderProducts(products.filter(p => p.category === category));
+                    productSectionTitle.textContent = category;
+                    document.querySelector('#products').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            document.querySelectorAll('header a[href^="#"], footer a[href^="#"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    const category = link.dataset.category;
+                    if (targetElement) { targetElement.scrollIntoView({ behavior: 'smooth' }); }
+                    if (targetId === '#products') {
+                        if (category) {
+                            renderProducts(products.filter(p => p.category === category));
+                            productSectionTitle.textContent = category;
+                        } else {
+                            productSectionTitle.textContent = 'Nuestra Colección';
+                            renderProducts();
+                        }
+                    }
+                    if (!mobileMenu.classList.contains('hidden')) { mobileMenu.classList.add('hidden'); }
+                });
+            });
+
+        });
+
+        onAuthStateChanged(auth, user => {
+            if (user) {
+                userId = user.uid;
+                cartDocRef = doc(db, `artifacts/${appId}/users/${userId}/cart/current`);
+                onSnapshot(cartDocRef, (doc) => { cart = doc.exists() ? doc.data().items || {} : {}; renderCart(); }, (error) => console.error("Error al escuchar el carrito:", error));
+            }
+        });
+        
+        async function initializeAuth() {
+            try { if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) { await signInWithCustomToken(auth, __initial_auth_token); } else { await signInAnonymously(auth); } } catch(error) { console.error("Error de autenticación:", error); await signInAnonymously(auth); }
+        }
+        
+        initializeAuth();
+    </script>
+
+</body>
+</html>
